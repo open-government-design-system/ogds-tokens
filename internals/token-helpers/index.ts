@@ -62,7 +62,13 @@ export const getTokenValueWithUnit = (token: TransformedToken) => {
     return token.$value.value + (token.$value.unit || "");
   }
   if (token.$type === "fontFamily") {
-    return token.$value;
+    // DTCG font stacks are arrays of plain names, so names that contain
+    // whitespace need quotes in CSS and SCSS.
+    return Array.isArray(token.$value)
+      ? token.$value
+          .map((name: string) => (/\s/.test(name) ? `"${name}"` : name))
+          .join(", ")
+      : token.$value;
   }
   if (token.$type === "number") {
     return token.$value;
