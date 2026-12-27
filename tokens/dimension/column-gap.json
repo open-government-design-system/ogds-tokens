@@ -3,13 +3,13 @@
     "$type": "dimension",
     "0": {
       "$value": {
-        "value": "0",
+        "value": 0,
         "unit": "px"
       }
     },
     "2px": {
       "$value": {
-        "value": "2",
+        "value": 2,
         "unit": "px"
       }
     },
