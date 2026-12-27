@@ -4,13 +4,13 @@ import { generateTokenName, getTokenValueWithUnit } from "./index";
 
 describe("generateTokenName", () => {
   const token: TransformedToken = {
-    $value: { value: "75", unit: "rem" },
+    $value: { value: 75, unit: "rem" },
     filePath: "tokens/dimension/breakpoints.json",
     isSource: true,
     $type: "dimension",
     key: "{breakpoint.desktop-lg}",
     original: {
-      $value: { value: "75", unit: "rem" },
+      $value: { value: 75, unit: "rem" },
       $type: "dimension",
       key: "{breakpoint.desktop-lg}",
     },
@@ -247,7 +247,7 @@ describe("generateTokenName", () => {
 
 describe("getTokenValueWithUnit", () => {
   const defaultToken: TransformedToken = {
-    $value: { value: "75", unit: "rem" },
+    $value: { value: 75, unit: "rem" },
     $type: "dimension",
     isSource: true,
     key: "desktop-lg",
@@ -256,7 +256,7 @@ describe("getTokenValueWithUnit", () => {
     attributes: {},
     path: ["breakpoint", "desktop-lg"],
     original: {
-      $value: { value: "75", unit: "rem" },
+      $value: { value: 75, unit: "rem" },
       $type: "dimension",
       key: "desktop-lg",
     },
@@ -270,7 +270,7 @@ describe("getTokenValueWithUnit", () => {
   it("should return value string when unit is missing in dimension object", () => {
     const token = {
       ...defaultToken,
-      $value: { value: "30" },
+      $value: { value: 30 },
     };
     const result = getTokenValueWithUnit(token);
     expect(result).toBe("30");
@@ -290,6 +290,22 @@ describe("getTokenValueWithUnit", () => {
     };
     const result = getTokenValueWithUnit(token);
     expect(result).toBe('Georgia, Cambria, "Times New Roman", Times, serif');
+  });
+
+  it("should join a fontFamily array and quote names that contain spaces", () => {
+    const token = {
+      ...defaultToken,
+      $value: ["-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+      $type: "fontFamily",
+    };
+    const result = getTokenValueWithUnit(token);
+    expect(result).toBe('-apple-system, "Segoe UI", Roboto, sans-serif');
+  });
+
+  it("should keep the unit when a dimension value is 0", () => {
+    const token = { ...defaultToken, $value: { value: 0, unit: "px" } };
+    const result = getTokenValueWithUnit(token);
+    expect(result).toBe("0px");
   });
 
   it("should return number value as-is", () => {

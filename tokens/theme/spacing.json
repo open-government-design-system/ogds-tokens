@@ -2,7 +2,10 @@
   "theme-border-radius": {
     "$type": "dimension",
     "sm": {
-      "$value": "2px"
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
     },
     "md": {
       "$value": "{spacing.05}"
@@ -14,7 +17,10 @@
   "theme-column-gap": {
     "$type": "dimension",
     "sm": {
-      "$value": "2px"
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
     },
     "md": {
       "$value": "{spacing.2}"

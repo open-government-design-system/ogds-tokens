@@ -3,7 +3,7 @@
     "$type": "dimension",
     "base": {
       "$value": {
-        "value": "8",
+        "value": 8,
         "unit": "px"
       }
     }
